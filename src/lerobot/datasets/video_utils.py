@@ -34,7 +34,9 @@ from PIL import Image
 
 
 def get_safe_default_codec():
-    if importlib.util.find_spec("torchcodec"):
+    # Force use pyav due to torchcodec compatibility issues with PyTorch nightly
+    import os
+    if os.environ.get("LEROBOT_VIDEO_BACKEND", "pyav") == "torchcodec" and importlib.util.find_spec("torchcodec"):
         return "torchcodec"
     else:
         logging.warning(
